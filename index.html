@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旅々のしおりに招待されました</title>
+<meta name="description" content="開くと、旅の予定を一緒に見て編集できます">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="旅々">
+<meta property="og:title" content="旅々のしおりに招待されました">
+<meta property="og:description" content="開くと、旅の予定を一緒に見て編集できます">
+<meta property="og:url" content="https://kiwi-apps-support.github.io/tabi-invite/">
+<meta property="og:image" content="https://kiwi-apps-support.github.io/tabi-invite/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --ink:#16151a; --paper:#f5f0e8; --accent:#d9661f; --cut:58%; }
+  * { box-sizing:border-box; margin:0 }
+  body { min-height:100svh; background:var(--accent); color:var(--ink); display:grid; place-items:center; padding:28px 22px;
+         font-family:"Hiragino Sans",system-ui,sans-serif; line-height:1.7 }
+  main { width:100%; max-width:380px }
+  .part { background:var(--paper); padding:28px 26px }
+  .top { border-radius:14px 14px 0 0; padding-bottom:34px;
+         -webkit-mask:radial-gradient(circle 14px at 0 100%,#0000 98%,#000) left/51% 100% no-repeat, radial-gradient(circle 14px at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat }
+  .bottom { border-radius:0 0 14px 14px; padding-top:30px; position:relative;
+         -webkit-mask:radial-gradient(circle 14px at 0 0,#0000 98%,#000) left/51% 100% no-repeat, radial-gradient(circle 14px at 100% 0,#0000 98%,#000) right/51% 100% no-repeat }
+  .bottom::before { content:""; position:absolute; left:24px; right:24px; top:-1px; border-top:2px dotted #16151a59 }
+  .head { display:flex; justify-content:space-between; align-items:center; font-weight:600; font-size:14px }
+  .head b { font:600 21px "Hiragino Mincho ProN",serif }
+  svg { display:block; height:104px; margin:30px 0 22px }
+  h1 { font:600 29px/1.45 "Hiragino Mincho ProN",serif }
+  .lead { margin-top:10px; font-size:15px; color:#16151ab3 }
+  a.open { display:block; text-align:center; text-decoration:none; background:var(--ink); color:var(--paper); font-weight:600; font-size:17px; padding:15px; border-radius:12px }
+  a.open:active { opacity:.75 }
+  .note { margin-top:18px; font-size:13px; color:#16151ab3 }
+  .note b { color:var(--ink) }
+  [hidden] { display:none }
+</style>
+</head>
+<body>
+<main>
+  <section class="part top">
+    <div class="head"><b>旅々</b><span>おさそい</span></div>
+    <svg viewBox="381 162 350 608" aria-hidden="true" fill="none" stroke="#16151a" stroke-linecap="round">
+      <circle cx="451" cy="212" r="38" stroke-width="24"/><path d="M478 230Q540 260 588 316" stroke-width="46"/>
+      <path d="M632 328C500 375 403 465 403 563C403 670 510 709 657 746" stroke-width="44"/><circle cx="669" cy="700" r="61" fill="#d9661f" stroke="none"/>
+    </svg>
+    <h1>旅のしおりが<br>届きました</h1>
+    <p class="lead">予定や持ち物を、一緒に見て編集できます。</p>
+  </section>
+  <section class="part bottom">
+    <div id="ok"><a class="open" id="open" href="#">しおりを開く</a>
+      <p class="note"><b>はじめての方は</b>、先に旅々のアプリを入れてから押してください。</p>
+      <p class="note" id="inline" hidden><b>iCloudのサインイン画面が出たら</b>、このページをSafariで開き直して押してください。</p>
+      <p class="note" id="other" hidden><b>旅々はiPhoneのアプリです。</b>iPhoneで開いてください。</p></div>
+    <p id="ng" class="note" style="margin:0" hidden><b>招待のリンクが途中で切れています。</b><br>送ってくれた人に、もう一度送ってもらってください。</p>
+  </section>
+</main>
+<script>
+  // 招待の鍵は # の後ろにあり、このページのサーバーには送られない。行き先は iCloud の共有だけに限る。
+  function show() {
+    const key = location.hash.slice(1), ok = /^[A-Za-z0-9_-]{10,100}$/.test(key);
+    document.getElementById('ok').hidden = !ok;
+    document.getElementById('ng').hidden = ok;
+    if (ok) document.getElementById('open').href = 'https://www.icloud.com/share/' + key;
+  }
+  show(); addEventListener('hashchange', show);
+  // LINEなどのアプリの中で開くと旅々に切り替わらないことがある。通常は ?openExternalBrowser=1 でSafariが開く。
+  const ua = navigator.userAgent, isPhone = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  document.getElementById('inline').hidden = !(isPhone && !/Safari\//.test(ua) || /\bLine\//.test(ua) && isPhone);
+  document.getElementById('other').hidden = isPhone;
+</script>
+</body>
+</html>
